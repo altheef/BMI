@@ -1,0 +1,244 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 45%, #ffffff 100%);
+    color: #16324f;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+}
+
+.hero-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 0 0;
+}
+
+.gauge-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: min(100%, 460px);
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-radius: 28px;
+    background: #ffffff;
+}
+
+.gauge-container {
+    position: relative;
+    width: 320px;
+    height: 190px;
+    overflow: hidden;
+}
+
+.gauge {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: conic-gradient(
+        from 270deg,
+        #2d8cff 0deg 40deg,
+        #28a745 40deg 105deg,
+        #ff9800 105deg 145deg,
+        #e53935 145deg 180deg,
+        #eef3f8 180deg 360deg
+    );
+    box-shadow: inset 0 18px 32px rgba(255, 255, 255, 0.35);
+}
+
+.gauge::before {
+    content: "";
+    position: absolute;
+    inset: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px #edf2f8;
+}
+
+.needle {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 6px;
+    height: 122px;
+    background: linear-gradient(180deg, #ff5b5b 0%, #9d1111 100%);
+    transform: translateX(-50%) rotate(-90deg);
+    transform-origin: bottom center;
+    border-radius: 999px 999px 4px 4px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+    box-shadow: 0 10px 18px rgba(221, 14, 14, 0.28);
+}
+
+.center-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #1c2530;
+    box-shadow: 0 0 0 8px #ffffff;
+    z-index: 3;
+}
+
+.gauge-label {
+    position: absolute;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #55708d;
+    z-index: 4;
+    white-space: nowrap;
+}
+
+.gauge-label-under {
+    left: 12px;
+    bottom: 18px;
+}
+
+.gauge-label-healthy {
+    left: 82px;
+    top: 30px;
+}
+
+.gauge-label-over {
+    right: 86px;
+    top: 30px;
+}
+
+.gauge-label-obese {
+    right: 16px;
+    bottom: 18px;
+}
+
+.calculator-card,
+.info-card {
+    border-radius: 24px;
+}
+
+.form-panel {
+    padding: 1.25rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+}
+
+.form-panel .form-control {
+    border: 0;
+    box-shadow: none;
+}
+
+.form-panel .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.28);
+}
+
+.result-box {
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: #f6f9ff;
+    border: 1px solid #d9e8ff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.result-label {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5f7fa3;
+}
+
+.result-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.result-category {
+    font-size: 1rem;
+    color: #355577;
+}
+
+.info-note {
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: #f8fbff;
+    border: 1px solid #e0ecff;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table-responsive {
+    border-radius: 18px;
+}
+
+@media (max-width: 991px) {
+    .hero-section {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .gauge-panel {
+        width: 100%;
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .gauge-container {
+        width: 260px;
+        height: 156px;
+    }
+
+    .gauge {
+        width: 260px;
+        height: 260px;
+    }
+
+    .gauge::before {
+        inset: 32px;
+    }
+
+    .needle {
+        height: 98px;
+    }
+
+    .gauge-label {
+        font-size: 0.74rem;
+    }
+
+    .gauge-label-under {
+        left: 6px;
+        bottom: 16px;
+    }
+
+    .gauge-label-healthy {
+        left: 56px;
+        top: 24px;
+    }
+
+    .gauge-label-over {
+        right: 60px;
+        top: 24px;
+    }
+
+    .gauge-label-obese {
+        right: 10px;
+        bottom: 16px;
+    }
+}

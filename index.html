@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <main class="app-wrapper">
+        <div class="container py-5">
+            <section class="hero-section text-center mx-auto mb-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">Calculate Your BMI</h1>
+                <p class="lead text-muted mb-4">
+                    Check your BMI to know if your body weight is healthy and stay on track with your fitness goals.
+                </p>
+
+                <div class="gauge-panel shadow-sm">
+                    <div class="gauge-container">
+                        <div class="gauge" id="gauge">
+                            <div class="needle" id="needle"></div>
+                            <div class="center-circle"></div>
+                        </div>
+                        <span class="gauge-label gauge-label-under">Under</span>
+                        <span class="gauge-label gauge-label-healthy">Healthy</span>
+                        <span class="gauge-label gauge-label-over">Over</span>
+                        <span class="gauge-label gauge-label-obese">Obese</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="row g-4 align-items-stretch justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100 calculator-card">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h3 mb-3 text-primary text-center">BMI Calculator</h2>
+                            <p class="text-center text-muted mb-4">
+                                Body mass index (BMI) is a measure of body fat based on your weight and height.
+                            </p>
+
+                            <form id="userform" class="form-panel">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="number" id="weight" placeholder="Enter weight (kg)"
+                                            class="form-control form-control-lg" min="1" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <input type="number" id="height" placeholder="Enter height (cm)"
+                                            class="form-control form-control-lg" min="1" required>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-warning btn-lg w-100">
+                                            Calculate BMI
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="result-box mt-4 text-center">
+                                <p class="result-label mb-1">Your BMI</p>
+                                <h3 class="result-value mb-1" id="resultValue">--</h3>
+                                <p class="result-category mb-0" id="resultCategory">Enter your details to calculate</p>
+                            </div>
+
+                            <!-- <div class="table-responsive mt-4">
+                                <table class="table table-striped table-bordered align-middle text-center mb-0">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Weight (kg)</th>
+                                            <th>Height (cm)</th>
+                                            <th>BMI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tablebody"></tbody>
+                                </table>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm h-100 info-card">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h3 text-center mb-4 text-primary">BMI Categories</h2>
+
+                            <table class="table table-bordered text-center align-middle mb-4">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>BMI Range</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Underweight</td>
+                                        <td>&lt; 18.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Healthy</td>
+                                        <td>18.5 &ndash; 24.9</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Overweight</td>
+                                        <td>25 &ndash; 29.9</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Obesity</td>
+                                        <td>30+</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="info-note">
+                                <h3 class="h5 mb-3">Quick Note</h3>
+                                <p class="mb-0 text-muted">
+                                    BMI is a useful screening tool, but it does not directly measure body fat or overall
+                                    health. Use it as a guide alongside healthy habits and professional advice when
+                                    needed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
